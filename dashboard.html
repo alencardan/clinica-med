@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedManager - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h2 class="logo">MedManager</h2>
+            <nav>
+                <ul>
+                    <li class="active"><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pacientes.html">Pacientes</a></li>
+                    <li><a href="exames.html">Exames e Preços</a></li>
+                    <li><a href="relatorios.html">Relatórios</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div class="search-box">
+                    <input type="text" id="inputBusca" placeholder="Buscar pacientes, exames..."
+                        onkeyup="if(event.key === 'Enter') realizarBusca()">
+                    <button onclick="realizarBusca()">Buscar</button>
+                </div>
+                <div style="display: flex; gap: 16px; align-items: center;">
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Alternar Tema">🌙</button>
+                    <div class="user-profile">
+                        <span id="nome-usuario">Administrador</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Cards de Relatórios (Requisito Obrigatório) -->
+            <section class="cards-container">
+                <div class="stat-card">
+                    <h3>Atendimentos Hoje</h3>
+                    <p class="stat-number" id="atendimentos-hoje">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total de Pacientes</h3>
+                    <!-- O ID 'total-pacientes' será preenchido pelo Java -->
+                    <p class="stat-number" id="total-pacientes">...</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Exames Pendentes</h3>
+                    <p class="stat-number" id="exames-pendentes">0</p>
+                </div>
+            </section>
+
+            <div class="dashboard-grid">
+                <!-- Coluna: Próximas Consultas (Vem da tabela 'consultas' do MySQL) -->
+                <section class="data-section">
+                    <div class="section-header">
+                        <h2>Próximas Consultas</h2>
+                    </div>
+                    <ul class="appointment-list" id="lista-consultas">
+                        <li class="empty-state">Carregando consultas...</li>
+                    </ul>
+                </section>
+
+                <!-- Coluna: Corpo Clínico -->
+                <aside class="data-section">
+                    <div class="section-header">
+                        <h2>Corpo Clínico</h2>
+                    </div>
+                    <div class="staff-container" id="container-medicos">
+                        <!-- Os médicos serão inseridos aqui pelo JS -->
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Expandir Imagem do Médico -->
+    <div id="modalImagem" class="modal" onclick="fecharModalImagem()">
+        <div class="modal-content modal-image-content">
+            <span class="close" onclick="fecharModalImagem()">&times;</span>
+            <img id="imagemExpandida" src="" alt="Foto Médica" class="expanded-photo">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

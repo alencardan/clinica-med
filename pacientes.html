@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedManager - Pacientes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h2 class="logo">MedManager</h2>
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li class="active"><a href="pacientes.html">Pacientes</a></li>
+                    <li><a href="exames.html">Exames e Preços</a></li>
+                    <li><a href="relatorios.html">Relatórios</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div class="search-box">
+                    <input type="text" id="inputBusca" placeholder="Buscar pacientes por nome ou CPF..."
+                        onkeyup="if(event.key === 'Enter') realizarBusca()">
+                    <button onclick="realizarBusca()">Buscar</button>
+                </div>
+                <div style="display: flex; gap: 16px; align-items: center;">
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Alternar Tema">🌙</button>
+                    <button class="add-btn" onclick="abrirModal()">+ Novo Paciente</button>
+                </div>
+            </header>
+
+            <section class="data-section">
+                <div class="section-header">
+                    <h2>Lista de Pacientes</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>Telefone</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaPacientes">
+                        <!-- Dados dinâmicos via script.js -->
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal: Cadastro de Paciente -->
+    <div id="modalPaciente" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cadastrar Paciente</h2>
+                <span class="close" onclick="fecharModal()">&times;</span>
+            </div>
+            <form id="formPaciente" onsubmit="event.preventDefault(); salvarPaciente();">
+                <div class="input-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="nome" placeholder="Digite o nome completo" required>
+                </div>
+                <div style="display: flex; gap: 16px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label>CPF</label>
+                        <input type="text" id="cpf" placeholder="000.000.000-00" required>
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>Telefone</label>
+                        <input type="text" id="telefone" placeholder="(00) 00000-0000" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Alergias</label>
+                    <input type="text" id="alergiasCadastro" placeholder="Ex: Penicilina, Dipirona...">
+                </div>
+                <div class="input-group">
+                    <label>Histórico Médico</label>
+                    <textarea id="notasCadastro" rows="4"
+                        style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; outline: none; font-family: inherit; transition: border-color 0.2s;"
+                        placeholder="Notas adicionais sobre o paciente..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="visitor-btn" onclick="fecharModal()">Cancelar</button>
+                    <button type="submit" class="add-btn">Salvar Paciente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Ficha Médica -->
+    <div id="modalFicha" class="modal">
+        <div class="modal-content" style="max-width: 650px;">
+            <div class="modal-header">
+                <h2 id="fichaNome">Ficha do Paciente</h2>
+                <span class="close" onclick="fecharFicha()">&times;</span>
+            </div>
+            <div class="alert-box">
+                <strong>⚠️ Alergias Identificadas:</strong>
+                <input type="text" id="fichaAlergias"
+                    style="border:none; background:none; color:#991b1b; font-weight:700; width: 70%; outline: none; font-size: 0.95rem;">
+            </div>
+            <div class="ficha-section">
+                <h3>Evolução e Histórico Médico</h3>
+                <textarea id="fichaNotas" rows="10"
+                    style="width: 100%; padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; line-height: 1.6; outline: none; transition: border-color 0.2s;"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="visitor-btn" onclick="fecharFicha()">Sair sem Salvar</button>
+                <button class="add-btn" onclick="salvarEdicaoFicha()">Salvar Alterações</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

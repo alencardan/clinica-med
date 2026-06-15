@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedManager - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+    <div style="position: fixed; top: 20px; right: 20px;">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Alternar Tema">🌙</button>
+    </div>
+    <div class="login-container">
+        <main class="login-card">
+            <h1>MedManager</h1>
+            <p>Bem-vindo de volta! Por favor, faça login para continuar.</p>
+
+            <form onsubmit="event.preventDefault(); loginManual();">
+                <div class="input-group">
+                    <input type="text" id="usuario" placeholder="Usuário ou e-mail" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="senha" placeholder="Senha" required>
+                </div>
+                <button type="submit" class="login-btn">Entrar no Sistema</button>
+            </form>
+
+            <div class="divider">ou</div>
+
+            <div class="auth-options">
+                <button class="google-btn" onclick="loginGoogle()">
+                    <img src="google-logo.jpg" width="18"
+                        alt="Google Logo">
+                    <span>Entrar com Google</span>
+                </button>
+                <button class="visitor-btn" onclick="entrarVisitante()">Acessar como Visitante</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

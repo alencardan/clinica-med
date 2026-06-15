@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedManager - Relatórios</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h2 class="logo">MedManager</h2>
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pacientes.html">Pacientes</a></li>
+                    <li><a href="exames.html">Exames e Preços</a></li>
+                    <li class="active"><a href="relatorios.html">Relatórios</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div class="search-box">
+                    <input type="text" id="inputBusca" placeholder="Pesquisar relatórios..."
+                        onkeyup="if(event.key === 'Enter') realizarBusca()">
+                    <button onclick="realizarBusca()">Buscar</button>
+                </div>
+                <div style="display: flex; gap: 16px; align-items: center;">
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Alternar Tema">🌙</button>
+                </div>
+            </header>
+
+            <section class="cards-container">
+                <div class="stat-card">
+                    <h3>Total Atendimentos</h3>
+                    <p class="stat-number">2.480</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Faturamento Mensal</h3>
+                    <p class="stat-number">R$ 48.900,00</p>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <div class="section-header">
+                    <h2>Desempenho Geral</h2>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="add-btn" style="background-color: #6366f1;" onclick="abrirModalAtestado()">Gerar
+                            Atestado</button>
+                        <button class="add-btn" style="background-color: #10b981;" onclick="abrirModalReceita()">Gerar
+                            Receita</button>
+                        <button class="add-btn" onclick="abrirModalPDF()">Abrir Modelo PDF</button>
+                    </div>
+                </div>
+                <!-- Placeholder for charts or more detailed reports -->
+                <p style="color: var(--text-gray); text-align: center; padding: 40px;">Selecione um período para gerar o
+                    gráfico de desempenho.</p>
+            </section>
+        </main>
+    </div>
+    <!-- Modal de Modelo de Relatório PDF -->
+    <div id="modalPDF" class="modal">
+        <div class="modal-content pdf-modal-content">
+            <div class="modal-header">
+                <h2>Modelo de Relatório Clínico</h2>
+                <span class="close" onclick="fecharModalPDF()">&times;</span>
+            </div>
+
+            <div class="pdf-preview">
+                <div class="pdf-header">
+                    <div class="pdf-logo">MedManager</div>
+                    <div class="pdf-clinic-info">
+                        <strong>Clínica Médica Especializada</strong><br>
+                        Av. Paulista, 1000 - São Paulo, SP<br>
+                        Contato: (11) 4002-8922 | www.medmanager.com.br
+                    </div>
+                </div>
+
+                <div class="pdf-title">Relatório de Desempenho Clínico</div>
+
+                <div class="pdf-data-grid">
+                    <div class="pdf-field">
+                        <span class="pdf-label">Período</span>
+                        <div class="pdf-value">01/05/2026 - 31/05/2026</div>
+                    </div>
+                    <div class="pdf-field">
+                        <span class="pdf-label">Responsável</span>
+                        <div class="pdf-value">Dr. Ricardo Mendes (Diretor Clínico)</div>
+                    </div>
+                    <div class="pdf-field">
+                        <span class="pdf-label">Emitido em</span>
+                        <div class="pdf-value">14/06/2026 às 15:30</div>
+                    </div>
+                    <div class="pdf-field">
+                        <span class="pdf-label">Código do Relatório</span>
+                        <div class="pdf-value">#REP-2026-05-99</div>
+                    </div>
+                </div>
+
+                <div class="pdf-results">
+                    <table class="pdf-table">
+                        <thead>
+                            <tr>
+                                <th>Indicador</th>
+                                <th>Meta</th>
+                                <th>Realizado</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Atendimentos Mensais</td>
+                                <td>2.000</td>
+                                <td>2.480</td>
+                                <td style="color: #10b981; font-weight: 700;">+24%</td>
+                            </tr>
+                            <tr>
+                                <td>Novos Pacientes</td>
+                                <td>300</td>
+                                <td>384</td>
+                                <td style="color: #10b981; font-weight: 700;">+22%</td>
+                            </tr>
+                            <tr>
+                                <td>Faturamento Bruto</td>
+                                <td>R$ 40.000</td>
+                                <td>R$ 48.900</td>
+                                <td style="color: #10b981; font-weight: 700;">+22%</td>
+                            </tr>
+                            <tr>
+                                <td>Satisfação (NPS)</td>
+                                <td>90%</td>
+                                <td>94%</td>
+                                <td style="color: #10b981; font-weight: 700;">Excelente</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h4 style="margin-bottom: 10px;">Observações Clínicas</h4>
+                    <p style="font-size: 13px; line-height: 1.6; color: #475569;">
+                        O desempenho do mês de Maio superou as expectativas em todos os indicadores chave.
+                        Houve um aumento significativo na retenção de pacientes e na eficiência operacional
+                        do corpo clínico. Recomenda-se a manutenção da estratégia atual para o próximo trimestre.
+                    </p>
+                </div>
+
+                <div class="pdf-footer">
+                    <div class="pdf-signature"></div>
+                    <div class="pdf-doctor-signature">Dr. Ricardo Mendes</div>
+                    <div class="pdf-crm">CRM/SP 123456</div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="visitor-btn" onclick="fecharModalPDF()">Fechar Preview</button>
+                <button class="add-btn" onclick="window.print()">Imprimir PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Atestado Médico -->
+    <div id="modalAtestado" class="modal">
+        <div class="modal-content pdf-modal-content">
+            <div class="modal-header">
+                <h2>Atestado Médico</h2>
+                <span class="close" onclick="fecharModalAtestado()">&times;</span>
+            </div>
+
+            <div class="pdf-preview" id="print-atestado">
+                <div class="pdf-header">
+                    <div class="pdf-logo">MedManager</div>
+                    <div class="pdf-clinic-info">
+                        <strong>Clínica Médica Especializada</strong><br>
+                        Av. Paulista, 1000 - São Paulo, SP<br>
+                        Contato: (11) 4002-8922 | www.medmanager.com.br
+                    </div>
+                </div>
+
+                <div class="pdf-title"
+                    style="text-align: center; margin-top: 40px; font-size: 24px; font-weight: 700; color: #0f172a;">
+                    ATESTADO MÉDICO</div>
+
+                <div style="margin-top: 60px; font-size: 16px; line-height: 2; color: #1e293b;">
+                    <p>Atesto para os devidos fins que o(a) Sr(a).
+                        <strong>__________________________________________________</strong>,
+                        portador(a) do RG nº _____________________, foi atendido(a) nesta unidade de saúde na data de
+                        hoje,
+                        devendo permanecer em repouso por um período de _________ (____________________) dias, a contar
+                        desta data.</p>
+
+                    <p style="margin-top: 20px;">CID: ___________</p>
+
+                    <p style="margin-top: 40px; text-align: right;">São Paulo, 14 de Junho de 2026.</p>
+                </div>
+
+                <div class="pdf-footer"
+                    style="margin-top: 100px; border-top: 1px solid #e2e8f0; padding-top: 20px; text-align: center;">
+                    <div class="pdf-signature"
+                        style="width: 250px; border-bottom: 1px solid #000; margin: 0 auto 10px;"></div>
+                    <div class="pdf-doctor-signature" style="font-weight: 700;">Dr. Ricardo Mendes</div>
+                    <div class="pdf-crm" style="font-size: 12px; color: #64748b;">CRM/SP 123456</div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="visitor-btn" onclick="fecharModalAtestado()">Fechar Preview</button>
+                <button class="add-btn" onclick="imprimirElemento('print-atestado')">Imprimir Atestado</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Receita Médica -->
+    <div id="modalReceita" class="modal">
+        <div class="modal-content pdf-modal-content">
+            <div class="modal-header">
+                <h2>Receita Médica</h2>
+                <span class="close" onclick="fecharModalReceita()">&times;</span>
+            </div>
+
+            <div class="pdf-preview" id="print-receita">
+                <div class="pdf-header">
+                    <div class="pdf-logo">MedManager</div>
+                    <div class="pdf-clinic-info">
+                        <strong>Clínica Médica Especializada</strong><br>
+                        Av. Paulista, 1000 - São Paulo, SP<br>
+                        Contato: (11) 4002-8922 | www.medmanager.com.br
+                    </div>
+                </div>
+
+                <div class="pdf-title"
+                    style="text-align: center; margin-top: 40px; font-size: 24px; font-weight: 700; color: #0f172a;">
+                    RECEITUÁRIO MÉDICO</div>
+
+                <div style="margin-top: 40px; color: #1e293b;">
+                    <p style="font-size: 14px; margin-bottom: 20px;">Paciente:
+                        <strong>___________________________________________________________</strong></p>
+
+                    <div
+                        style="min-height: 400px; border-left: 2px solid #e2e8f0; padding-left: 30px; margin-top: 30px;">
+                        <p style="font-style: italic; color: #64748b; margin-bottom: 40px;">Uso Interno:</p>
+
+                        <div style="margin-bottom: 30px;">
+                            <p><strong>1. ____________________________________________________</strong></p>
+                            <p style="font-size: 14px; margin-left: 20px; color: #475569;">Tomar ________ via ________
+                                de ________ em ________ horas por ________ dias.</p>
+                        </div>
+
+                        <div style="margin-bottom: 30px;">
+                            <p><strong>2. ____________________________________________________</strong></p>
+                            <p style="font-size: 14px; margin-left: 20px; color: #475569;">Tomar ________ via ________
+                                de ________ em ________ horas por ________ dias.</p>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 40px; text-align: right; font-size: 14px;">São Paulo, 14 de Junho de 2026.</p>
+                </div>
+
+                <div class="pdf-footer"
+                    style="margin-top: 60px; border-top: 1px solid #e2e8f0; padding-top: 20px; text-align: center;">
+                    <div class="pdf-signature"
+                        style="width: 250px; border-bottom: 1px solid #000; margin: 0 auto 10px;"></div>
+                    <div class="pdf-doctor-signature" style="font-weight: 700;">Dr. Ricardo Mendes</div>
+                    <div class="pdf-crm" style="font-size: 12px; color: #64748b;">CRM/SP 123456</div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="visitor-btn" onclick="fecharModalReceita()">Fechar Preview</button>
+                <button class="add-btn" onclick="imprimirElemento('print-receita')">Imprimir Receita</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

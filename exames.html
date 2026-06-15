@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedManager - Exames</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <h2 class="logo">MedManager</h2>
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pacientes.html">Pacientes</a></li>
+                    <li class="active"><a href="exames.html">Exames e Preços</a></li>
+                    <li><a href="relatorios.html">Relatórios</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div class="search-box">
+                    <input type="text" id="inputBusca" placeholder="Pesquisar exames..."
+                        onkeyup="if(event.key === 'Enter') realizarBusca()">
+                    <button onclick="realizarBusca()">Buscar</button>
+                </div>
+                <div style="display: flex; gap: 16px; align-items: center;">
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Alternar Tema">🌙</button>
+                    <div class="user-info">MedManager | Administrador</div>
+                </div>
+            </header>
+
+            <section class="data-section">
+                <div class="section-header">
+                    <h2>Tabela de Exames e Preços</h2>
+                    <button class="add-btn">Novo Exame</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Exame</th>
+                            <th>Preço</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hemograma Completo</td>
+                            <td>R$ 45,00</td>
+                            <td><button class="visitor-btn">Editar</button></td>
+                        </tr>
+                        <tr>
+                            <td>Ressonância Magnética</td>
+                            <td>R$ 850,00</td>
+                            <td><button class="visitor-btn">Editar</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
