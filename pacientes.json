@@ -1,0 +1,15 @@
+[
+  { "nome": "Eduardo Franklin", "cpf": "111.222.333-44", "alergias": "Nenhuma" },
+  { "nome": "Ana Beatriz Souza", "cpf": "222.333.444-55", "alergias": "Penicilina" },
+  { "nome": "Carlos Alberto Lima", "cpf": "333.444.555-66", "alergias": "Nenhuma" },
+  { "nome": "Juliana Mendes", "cpf": "444.555.666-77", "alergias": "Poeira" },
+  { "nome": "Ricardo Oliveira", "cpf": "555.666.777-88", "alergias": "Frutos do Mar" },
+  { "nome": "Maria Clara Silva", "cpf": "666.777.888-99", "alergias": "Nenhuma" },
+  { "nome": "João Pedro Santos", "cpf": "777.888.999-00", "alergias": "Dipirona" },
+  { "nome": "Mariana Costa", "cpf": "888.999.000-11", "alergias": "Lactose" },
+  { "nome": "Lucas Ferreira", "cpf": "999.000.111-22", "alergias": "Nenhuma" },
+  { "nome": "Beatriz Rocha", "cpf": "000.111.222-33", "alergias": "Aspirina" },
+  { "nome": "Gabriel Almeida", "cpf": "123.456.789-01", "alergias": "Nenhuma" },
+  { "nome": "Fernanda Souza", "cpf": "234.567.890-12", "alergias": "Corante" },
+  { "nome": "Marcos Vinícius", "cpf": "345.678.901-23", "alergias": "Nenhuma" }
+]
